@@ -22,5 +22,13 @@ class MaxWindow {
     public static void main(String[] args) {
         int[] numbers = {1, 2, 3, 4, 10};
         System.out.println(maxWindowSum(numbers, 2)); // expected 14
+        System.out.println(maxWindowSum(numbers, 5)); // expected 20
+        System.out.println(maxWindowSum(numbers, 1)); // expected 10
+        System.out.println(maxWindowSum(new int[] {-5, -2, -9}, 1)); // expected -2
+        try {
+            maxWindowSum(numbers, 6);
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage()); // expected an error for k=6
+        }
     }
 }

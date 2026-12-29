@@ -60,7 +60,7 @@ if unknown:
 **Root Cause**: The loop uses `<` instead of `<=`, so the last window is never checked.
 **Resolution**:
 - **AI Suggestion**: Use `<=` in the loop condition and check that `k` is between 1 and the array length.
-- **Manual Edits**: None.
+- **Manual Edits**: Added more test calls to `main`.
 
 ```java
 // Before
