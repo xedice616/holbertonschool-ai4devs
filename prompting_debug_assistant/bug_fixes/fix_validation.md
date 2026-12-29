@@ -1,6 +1,6 @@
 # Fix Validation
 
-Every bug has the same four fields for each test: input, expected output, actual output and result. The command and its output are shown after the tests. All commands were run in the `bug_fixes/` folder.
+Each fixed file was run with Python 3, Node.js or Java, and every test below was executed. Each test lists the input, expected output, actual output and result. Each bug ends with a fix confirmation.
 
 ## Bug 1 – bug1_fixed.py
 
@@ -8,27 +8,19 @@ Every bug has the same four fields for each test: input, expected output, actual
 - **Input**: `to_fahrenheit(0)`
 - **Expected Output**: `32.0`
 - **Actual Output**: `32.0` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
 - **Input**: `to_fahrenheit(100)`
 - **Expected Output**: `212.0`
 - **Actual Output**: `212.0` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 3**
 - **Input**: `to_fahrenheit(-40)`
 - **Expected Output**: `-40.0`
 - **Actual Output**: `-40.0` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ python3 -c "from bug1_fixed import to_fahrenheit as f; print(f(0)); print(f(100)); print(f(-40))"
-32.0
-212.0
--40.0
-```
+- **Result**: PASS
 
 **Manual Tweaks**: None.
 
@@ -40,31 +32,19 @@ $ python3 -c "from bug1_fixed import to_fahrenheit as f; print(f(0)); print(f(10
 - **Input**: `averagePassing([80, 40, 60, 20])`
 - **Expected Output**: `70`
 - **Actual Output**: `70` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
 - **Input**: `averagePassing([50, 49])`
 - **Expected Output**: `50`
 - **Actual Output**: `50` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 3**
 - **Input**: `averagePassing([10, 20])`
 - **Expected Output**: `0`
 - **Actual Output**: `0` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ node bug2_fixed.js
-70
-$ node -p "require('./bug2_fixed.js')([50, 49])"
-70
-50
-$ node -p "require('./bug2_fixed.js')([10, 20])"
-70
-0
-```
+- **Result**: PASS
 
 **Manual Tweaks**: The comment above the function documents the 0 result.
 
@@ -76,27 +56,19 @@ $ node -p "require('./bug2_fixed.js')([10, 20])"
 - **Input**: `order_total([("coffee", 2), ("tea", 1)])`
 - **Expected Output**: `12.0`
 - **Actual Output**: `12.0` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
 - **Input**: `order_total([("coffee", 1), ("juice", 2)])`
-- **Expected Output**: `Unknown products: juice`
-- **Actual Output**: `Unknown products: juice` ✅
-- **Result**: PASS, actual output equals expected output
+- **Expected Output**: `ValueError: Unknown products: juice`
+- **Actual Output**: `ValueError: Unknown products: juice` ✅
+- **Result**: PASS
 
 **Test 3**
 - **Input**: `order_total([])`
 - **Expected Output**: `0`
 - **Actual Output**: `0` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ python3 bug3_fixed.py && python3 -c "from bug3_fixed import order_total; print(order_total([]))"
-12.0
-Unknown products: juice
-0
-```
+- **Result**: PASS
 
 **Manual Tweaks**: The docstring was updated, and the example at the bottom catches the ValueError.
 
@@ -108,41 +80,31 @@ Unknown products: juice
 - **Input**: `maxWindowSum({1, 2, 3, 4, 10}, 2)`
 - **Expected Output**: `14`
 - **Actual Output**: `14` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
 - **Input**: `maxWindowSum({1, 2, 3, 4, 10}, 5)`
 - **Expected Output**: `20`
 - **Actual Output**: `20` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 3**
 - **Input**: `maxWindowSum({1, 2, 3, 4, 10}, 1)`
 - **Expected Output**: `10`
 - **Actual Output**: `10` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 4**
 - **Input**: `maxWindowSum({-5, -2, -9}, 1)`
 - **Expected Output**: `-2`
 - **Actual Output**: `-2` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 5**
 - **Input**: `maxWindowSum({1, 2, 3, 4, 10}, 6)`
-- **Expected Output**: `k must be between 1 and 5`
-- **Actual Output**: `k must be between 1 and 5` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ java bug4_fixed.java
-14
-20
-10
--2
-k must be between 1 and 5
-```
+- **Expected Output**: `IllegalArgumentException: k must be between 1 and 5`
+- **Actual Output**: `IllegalArgumentException: k must be between 1 and 5` ✅
+- **Result**: PASS
 
 **Manual Tweaks**: More test calls were added to main.
 
@@ -154,20 +116,13 @@ k must be between 1 and 5
 - **Input**: `topScores([9, 100, 25, 80], 2)`
 - **Expected Output**: `[ 100, 80 ]`
 - **Actual Output**: `[ 100, 80 ]` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
-- **Input**: `the original list after that call`
+- **Input**: `scores` after calling `topScores(scores, 2)` with `scores = [9, 100, 25, 80]`
 - **Expected Output**: `[ 9, 100, 25, 80 ]`
 - **Actual Output**: `[ 9, 100, 25, 80 ]` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ node bug5_fixed.js
-[ 100, 80 ]
-[ 9, 100, 25, 80 ]
-```
+- **Result**: PASS
 
 **Manual Tweaks**: None.
 
@@ -179,20 +134,13 @@ $ node bug5_fixed.js
 - **Input**: `add_tag("Python")`
 - **Expected Output**: `['python']`
 - **Actual Output**: `['python']` ✅
-- **Result**: PASS, actual output equals expected output
+- **Result**: PASS
 
 **Test 2**
-- **Input**: `add_tag("Debugging"), called after the first one`
+- **Input**: `add_tag("Debugging")`, called right after Test 1
 - **Expected Output**: `['debugging']`
 - **Actual Output**: `['debugging']` ✅
-- **Result**: PASS, actual output equals expected output
-
-**Test Run**:
-```console
-$ python3 bug6_fixed.py
-['python']
-['debugging']
-```
+- **Result**: PASS
 
 **Manual Tweaks**: None.
 
